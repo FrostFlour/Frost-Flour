@@ -4,7 +4,6 @@ const {
   create,
   listAvailable,
   listAll,
-  getOne,
   getProduct,
   update,
   archive,
@@ -18,9 +17,6 @@ router.get("/", listAvailable);
 // It must be declared before /:id so "all" is not read as a product id.
 router.get("/all", protect, restrictTo(ROLES.AGENT), listAll);
 router.get("/:id", getProduct);
-
-// US-16: GET /api/products/:id -> Agent only, used to fill the edit form.
-router.get("/:id", protect, restrictTo(ROLES.AGENT), getOne);
 
 // US-14: POST /api/products
 //   protect               -> 401 if not logged in

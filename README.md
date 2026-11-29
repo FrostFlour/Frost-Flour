@@ -20,8 +20,8 @@ cd nodejs
 npm install                          # installs the back-end packages (node_modules)
 cp .env.example .env                 # Windows CMD: copy .env.example .env
 # Set MONGODB_URI in .env to your MongoDB connection string
-npm run seed                         # first Agent + sample categories
-npm run dev                          # http://localhost:5000/api/health
+npm run seed                         # first Agent only
+npm run dev                          # http://localhost:3000/health
 
 # 2. Front end — terminal 2
 cd react
@@ -30,7 +30,7 @@ npm run dev                          # http://localhost:5173
 ```
 
 Open the repo root folder in **one** VS Code window and use two terminals (one in `nodejs`, one in `react`).
-Vite forwards `/api` and `/uploads` to the API (see `react/vite.config.js`).
+The front end uses `VITE_API_URL` from `react/.env.development` to call the API.
 
 Test agent: `agent@frostflour.tn` / `agent123` (from `.env`).
 
@@ -58,14 +58,14 @@ Run `npm install` again only when `package.json` changed after a pull.
 | `config/` | `.env` values and the MongoDB connection |
 | `models/` | Mongoose classes from the class diagram (User → Client / Agent, Category, Product, Cart + CartItem, Order + OrderItem, Payment, enums) |
 | `repositories/` | data access: the **only** folder that talks to Mongoose (one file per model); controllers call these instead of the models directly |
-| `middlewares/` | logger (morgan → console + `logs/access.log`), auth (JWT from cookie or Bearer header), authorize (roles), validate, upload (multer), rateLimiter, notFound, errorHandler |
+| `middlewares/` | auth (JWT from cookie), role restriction, upload (multer), errorHandler |
 | `routes/` | URL → middlewares → controller |
-| `controllers/` | the logic of each user story: read the request → call a repository → send JSON (`category.controller.js` is complete and is the example to follow) |
-| `utils/` | password hashing (`crypto.scrypt`), JWT + cookie helpers, order state machine, ApiError |
+| `controllers/` | the logic of each user story: read the request → call a repository → send JSON |
+| `utils/` | password hashing (`bcryptjs`), JWT + cookie helpers, account validation, order/payment helpers, mailer, AppError |
 | `events/` | `EventEmitter` for order and payment events |
 | `seed/` | `npm run seed` |
 
-Global middlewares in `app.js`, in order: morgan, helmet, cors, compression, cookie-parser, express.json, express.urlencoded, express.static.
+Global middlewares in `app.js`, in order: cors, raw webhook body, express.json, cookie-parser, routes, static files, errorHandler.
 
 ## Endpoints
 
@@ -73,16 +73,12 @@ Global middlewares in `app.js`, in order: morgan, helmet, cors, compression, coo
 |---|---|---|---|
 | POST | /api/auth/register · /login · /logout | public / logged in | US-01, 02, 03 |
 | GET | /api/auth/me | logged in | |
-| PATCH | /api/users/me · /me/password | logged in | US-05, 06 |
+| PUT | /api/users/me · /me/password | logged in | US-05, 06 |
 | GET | /api/users/clients · /clients/:id | Agent | US-07 |
 | POST | /api/users/agents | Agent | US-09 |
 | GET / POST / PATCH / DELETE | /api/categories | public / Agent | US-10, 11 |
 | GET | /api/products?category=&search= · /api/products/:id | public | US-14, 15, 16 |
 | POST / PATCH | /api/products · /:id · /:id/archive | Agent | US-12, 13 |
 | GET / DELETE · POST / PATCH / DELETE | /api/cart · /api/cart/items/:productId | Client | US-18 to 22 |
-| POST · GET /mine · PATCH /:id · PATCH /:id/cancel | /api/orders | Client | US-24, 25, 44, 27 |
-| GET /:id | /api/orders | Client (own) / Agent | US-26, 42 |
-| GET · PATCH /:id/status · PATCH /:id/reject | /api/orders | Agent | US-28, 29, 30 |
+| — | /api/orders | not implemented yet | US-24 to 30, 42, 44 |
 | POST /:orderId/pay · GET /:orderId · POST /webhook | /api/payments | Client / provider | US-32, 33, 34 |
-
-Controllers that are not written yet answer `501 Not implemented yet (US-xx)`.

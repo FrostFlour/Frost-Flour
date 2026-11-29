@@ -159,8 +159,6 @@ export default function App() {
               <div className="input-wrap"><FieldIcon type="password" /><input type="password" name="password" value={formData.password} onChange={handleChange} placeholder="••••••••••" minLength={8} required /></div>
             </label>
 
-            {isLogin && <button type="button" className="forgot-link">Forgot password?</button>}
-
             <button type="submit" disabled={loading} className="submit-button">
               <span>{loading ? 'Please wait...' : isLogin ? 'Log in' : 'Create account'}</span>
               {!loading && <span>→</span>}
