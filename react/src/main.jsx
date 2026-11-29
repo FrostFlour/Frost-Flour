@@ -7,7 +7,7 @@ import DashboardRoutes from './pages/Dashboard.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/Frost-Flour">
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <DashboardRoutes />
     </BrowserRouter>
   </StrictMode>,

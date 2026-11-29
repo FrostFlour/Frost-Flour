@@ -8,7 +8,9 @@ export default function CatalogPage() {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+  const [loadError, setLoadError] = useState("");
+  const [addError, setAddError] = useState("");
+  const [loading, setLoading] = useState(true);
   const [loadingId, setLoadingId] = useState(null);
   const [categories, setCategories] = useState([]);
   const [category, setCategory] = useState("");
@@ -16,18 +18,24 @@ export default function CatalogPage() {
 
   const displayProducts = (selectedCategory = category) => {
     const url = `/api/products?category=${selectedCategory}&search=${encodeURIComponent(search)}`;
+    setLoading(true);
     return apiFetch(url)
       .then((data) => {
-        setError("");
+        setLoadError("");
         setProducts(data.products);
       })
-      .catch((requestError) => setError(requestError.message));
+      .catch((requestError) => setLoadError(requestError.message || "Failed to load products"))
+      .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     apiFetch("/api/products")
-      .then((data) => setProducts(data.products))
-      .catch((requestError) => setError(requestError.message));
+      .then((data) => {
+        setLoadError("");
+        setProducts(data.products);
+      })
+      .catch((requestError) => setLoadError(requestError.message || "Failed to load products"))
+      .finally(() => setLoading(false));
     listCategories()
       .then(setCategories)
       .catch(() => setCategories([]));
@@ -46,7 +54,7 @@ export default function CatalogPage() {
   const handleAdd = async (productId) => {
     setLoadingId(productId);
     setMessage("");
-    setError("");
+    setAddError("");
     try {
       await addCartItem(productId);
       setMessage("Product added to your cart.");
@@ -55,7 +63,7 @@ export default function CatalogPage() {
         navigate("/login");
         return;
       }
-      setError(requestError.message);
+      setAddError(requestError.message || "Failed to add product to cart");
     } finally {
       setLoadingId(null);
     }
@@ -84,7 +92,9 @@ export default function CatalogPage() {
         <button type="submit">Search</button>
       </form>
       {message && <p className="shop-message">{message}</p>}
-      {error && <p className="shop-error">{error} <button type="button" onClick={() => displayProducts()}>Retry</button></p>}
+      {addError && <p className="shop-error">{addError}</p>}
+      {loadError && <p className="shop-error">{loadError} <button type="button" onClick={() => displayProducts()}>Retry</button></p>}
+      {loading && <p className="shop-empty">Loading products...</p>}
       <div className="product-grid">
         {products.map((product) => (
           <article className="product-card" key={product._id}>
@@ -102,7 +112,7 @@ export default function CatalogPage() {
           </article>
         ))}
       </div>
-      {!error && products.length === 0 && <p className="shop-empty">No products found.</p>}
+      {!loading && !loadError && products.length === 0 && <p className="shop-empty">No products found.</p>}
     </section>
   );
 }

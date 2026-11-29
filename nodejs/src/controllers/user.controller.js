@@ -15,11 +15,11 @@ exports.getMe = async (req, res, next) => {
 
 exports.updateMe = async (req, res, next) => {
   try {
-    const { firstName, lastName } = req.body;
+    const { firstName, lastName, phone } = req.body;
 
     const user = await User.findByIdAndUpdate(
       req.user._id,
-      { firstName, lastName },
+      { firstName, lastName, phone },
       { new: true, runValidators: false }
     );
 
@@ -38,6 +38,8 @@ exports.updateClient = async (req, res, next) => {
       { phone, address },
       { new: true, runValidators: true }
     );
+
+    if (!client) throw new AppError("Client not found", 404);
 
     const updatedUser = {
       ...req.user.toObject(),
