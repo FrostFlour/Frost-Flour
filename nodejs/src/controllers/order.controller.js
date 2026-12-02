@@ -167,8 +167,12 @@ exports.updateStatus = async (req, res, next) => {
         409
       );
     }
-
     res.json({ message: "Order status updated", status: updated.status });
+  } catch (err) {
+    next(err);
+  }
+};
+
 // US-32: Cancel my unpaid order
 exports.cancelOrder = async (req, res, next) => {
   try {
