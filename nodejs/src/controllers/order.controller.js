@@ -169,6 +169,30 @@ exports.updateStatus = async (req, res, next) => {
     }
 
     res.json({ message: "Order status updated", status: updated.status });
+// US-32: Cancel my unpaid order
+exports.cancelOrder = async (req, res, next) => {
+  try {
+    const existing = await orderRepository.findByIdWithPayment(req.params.id);
+
+    if (!existing || String(existing.client) !== String(req.user._id)) {
+      throw new AppError("Order not found", 404);
+    }
+
+    if (existing.status === ORDER_STATUS.CANCELLED) {
+      throw new AppError("Order is already cancelled", 400);
+    }
+
+    if (existing.status !== ORDER_STATUS.PENDING) {
+      throw new AppError("Paid orders cannot be cancelled", 400);
+    }
+
+    const cancelled = await orderRepository.cancelPendingOrder(existing._id);
+    if (!cancelled) {
+      // Status changed in the meantime (e.g., payment confirmed)
+      throw new AppError("Paid orders cannot be cancelled", 409);
+    }
+
+    res.json({ message: "Order cancelled", order: cancelled });
   } catch (err) {
     next(err);
   }

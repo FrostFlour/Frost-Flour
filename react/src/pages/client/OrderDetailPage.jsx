@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getOrderById } from "../../api/order.api";
+import { cancelOrder, getOrderById } from "../../api/order.api";
 import StatusBadge from "../../components/StatusBadge";
+import ConfirmDialog from "../../components/ConfirmDialog";
 import "./OrderDetailPage.css";
 
 export default function OrderDetailPage() {
@@ -9,6 +10,9 @@ export default function OrderDetailPage() {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [actionError, setActionError] = useState(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -31,6 +35,21 @@ export default function OrderDetailPage() {
       active = false;
     };
   }, [id]);
+
+  const handleConfirmCancel = async () => {
+    setCancelling(true);
+    setActionError(null);
+    try {
+      const data = await cancelOrder(order._id);
+      setOrder(data.order);
+      setConfirmOpen(false);
+    } catch (err) {
+      setActionError(err.message || "Could not cancel order");
+      setConfirmOpen(false);
+    } finally {
+      setCancelling(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -78,6 +97,8 @@ export default function OrderDetailPage() {
           </div>
         </div>
 
+        {actionError && <div className="order-action-error">{actionError}</div>}
+
         <div className="order-detail-card">
           <table className="order-items-table">
             <thead>
@@ -110,11 +131,30 @@ export default function OrderDetailPage() {
           {order.status === "PENDING" && (
             <div className="order-detail-actions">
               <Link to={`/payment/return?orderId=${order._id}`} className="pay-button">
+              <button
+                type="button"
+                className="cancel-order-button"
+                onClick={() => setConfirmOpen(true)}
+              >
+                Cancel Order
+              </button>
+              <Link to={`/payment/${order._id}`} className="pay-button">
                 Pay Order
               </Link>
             </div>
           )}
         </div>
+
+        <ConfirmDialog
+          open={confirmOpen}
+          title="Cancel this order?"
+          message="Are you sure you want to cancel this unpaid order? This cannot be undone."
+          confirmLabel="Yes, Cancel Order"
+          cancelLabel="Keep Order"
+          loading={cancelling}
+          onConfirm={handleConfirmCancel}
+          onCancel={() => setConfirmOpen(false)}
+        />
       </div>
     </div>
   );

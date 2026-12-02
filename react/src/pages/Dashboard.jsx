@@ -40,10 +40,10 @@ export default function DashboardRoutes() {
         </Route>
       </Route>
 
-      {/* Agent space: every page below is shown inside AgentLayout (<Outlet />) */}
+      {}
       <Route path="/agent" element={<AgentLayout />}>
         <Route index element={<Navigate to="products/new" replace />} />
-        <Route path="agents/new" element={<CreateAgentPage />} /> {/* US-08 */}
+        <Route path="agents/new" element={<CreateAgentPage />} /> {}
         <Route path="clients" element={<ClientsPage />} />
         <Route path="categories" element={<CategoryListPage />} /> {/* US-10 */}
         <Route path="categories/new" element={<CategoryFormPage />} /> {/* US-11 */}

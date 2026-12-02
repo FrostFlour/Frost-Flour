@@ -1,4 +1,4 @@
-// US-12: an Agent edits the name and description of one category.
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getCategory, updateCategory } from "../../api/category.api";

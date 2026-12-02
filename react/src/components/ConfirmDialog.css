@@ -1,0 +1,75 @@
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(56, 30, 46, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.confirm-dialog {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  color: var(--plum, #633d54);
+  box-shadow: 0 20px 40px rgba(99, 61, 84, 0.25);
+}
+
+.confirm-dialog h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.confirm-dialog p {
+  margin: 0 0 24px;
+  color: var(--muted-plum, #806174);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.confirm-cancel-btn {
+  padding: 10px 20px;
+  border: 2px solid var(--pink, #f2a2c3);
+  border-radius: 24px;
+  background: white;
+  color: var(--plum, #633d54);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.confirm-cancel-btn:hover {
+  background: var(--pink, #f2a2c3);
+}
+
+.confirm-accept-btn {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 24px;
+  background: #b52e68;
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.confirm-accept-btn:hover {
+  background: #962355;
+}
+
+.confirm-cancel-btn:disabled,
+.confirm-accept-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

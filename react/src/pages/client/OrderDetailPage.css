@@ -131,3 +131,28 @@
   color: var(--muted-plum, #806174);
   font-weight: 600;
 }
+
+.cancel-order-button {
+  padding: 11px 24px;
+  border: 2px solid #b52e68;
+  border-radius: 24px;
+  background: white;
+  color: #b52e68;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cancel-order-button:hover {
+  background: #fde8e8;
+}
+
+.order-action-error {
+  background: #fde8e8;
+  color: #9b1c1c;
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}

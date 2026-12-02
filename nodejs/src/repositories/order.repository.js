@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const Order = require("../models/order.model");
 const Payment = require("../models/payment.model");
-const { PAYMENT_STATUS } = require("../models/enums");
+const { ORDER_STATUS, PAYMENT_STATUS } = require("../models/enums");
 
 const CLIENT_FIELDS = "firstName lastName email phone";
 
@@ -85,3 +85,24 @@ exports.findByIdForAgent = async (orderId) => {
 
 exports.changeStatus = (id, from, to) =>
   Order.findOneAndUpdate({ _id: id, status: from }, { status: to }, { new: true });
+
+//  cancel a pendingg order and its payment )
+exports.cancelPendingOrder = async (orderId) => {
+  const order = await Order.findOneAndUpdate(
+    { _id: orderId, status: ORDER_STATUS.PENDING },
+    { status: ORDER_STATUS.CANCELLED },
+    { new: true }
+  ).lean();
+
+  if (!order) return null;
+
+  await Payment.findOneAndUpdate(
+    { order: order._id, status: { $ne: PAYMENT_STATUS.PAID } },
+    { status: PAYMENT_STATUS.CANCELLED }
+  );
+
+  return {
+    ...order,
+    paymentStatus: PAYMENT_STATUS.CANCELLED,
+  };
+};

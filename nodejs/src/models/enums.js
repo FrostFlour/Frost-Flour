@@ -3,9 +3,7 @@ const ROLES = Object.freeze({
   AGENT: 'Agent',
 });
 
-// Order state diagram:
-// PENDING -> PAID -> IN_PREPARATION -> COMPLETED
-// PENDING -> CANCELLED (by the client)
+
 const ORDER_STATUS = Object.freeze({
   PENDING: 'PENDING',
   PAID: 'PAID',
