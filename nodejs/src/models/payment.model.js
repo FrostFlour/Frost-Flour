@@ -17,6 +17,7 @@ const paymentSchema = new mongoose.Schema(
       default: PAYMENT_STATUS.PENDING,
     },
     transactionId: { type: String, default: null },
+    paidAt: { type: Date, default: null },
   },
   { timestamps: true }
 );

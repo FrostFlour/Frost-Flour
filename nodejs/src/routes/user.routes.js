@@ -5,6 +5,7 @@ const {
   updateClient,
   changePassword,
   createAgent,
+  getClients,
 } = require("../controllers/user.controller");
 const { protect, restrictTo } = require("../middlewares/auth");
 const { ROLES } = require("../models/enums");
@@ -12,7 +13,7 @@ const { ROLES } = require("../models/enums");
 router.get("/me", protect, getMe);
 router.put("/me", protect, updateMe);
 router.put("/me/password", protect, changePassword);
-router.put("/clients/me", protect, updateClient);
+router.put("/clients/me", protect, restrictTo(ROLES.CLIENT), updateClient);
 router.get("/clients", protect, restrictTo("Agent"), getClients);
 
 // US-08: POST /api/users/agents

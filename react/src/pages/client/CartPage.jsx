@@ -8,11 +8,19 @@ export default function CartPage() {
   const [cart, setCart] = useState({ items: [], expiresAt: null });
   const [error, setError] = useState("");
   const [placingOrder, setPlacingOrder] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const loadCart = () =>
     getCart()
       .then((data) => setCart(data.cart))
-      .catch(() => {});
+      .catch((requestError) => setError(requestError.message || "Failed to load cart"))
+      .finally(() => setLoading(false));
+
+  const reloadCart = () => {
+    setError("");
+    setLoading(true);
+    loadCart();
+  };
 
   useEffect(() => {
     loadCart();
@@ -23,8 +31,9 @@ export default function CartPage() {
     try {
       const data = await removeCartItem(productId);
       setCart(data.cart);
-    } catch {
+    } catch (requestError) {
       // Keep the current cart if the request fails.
+      setError(requestError.message || "Failed to remove item");
     }
   };
 
@@ -44,8 +53,9 @@ export default function CartPage() {
     try {
       const data = await clearCart();
       setCart(data.cart);
-    } catch {
+    } catch (requestError) {
       // Keep the current cart if the request fails.
+      setError(requestError.message || "Failed to clear cart");
     }
   };
 
@@ -78,8 +88,10 @@ export default function CartPage() {
         <p className="shop-eyebrow">YOUR SWEET PICKS</p>
         <h2>Your cart</h2>
       </div>
-      {error && <p className="shop-error">{error}</p>}
-      {cart.items.length === 0 ? (
+      {error && <p className="shop-error">{error} <button type="button" onClick={reloadCart}>Retry</button></p>}
+      {loading ? (
+        <p className="shop-empty">Loading cart...</p>
+      ) : cart.items.length === 0 ? (
         <p className="shop-empty">Your cart is empty.</p>
       ) : (
         <div className="cart-list">

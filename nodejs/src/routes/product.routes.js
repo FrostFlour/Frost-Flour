@@ -1,11 +1,21 @@
 // Routes for /api/products (mounted in server.js and app.js)
 const router = require("express").Router();
-const { create, listAvailable, getProduct } = require("../controllers/product.controller");
+const {
+  create,
+  listAvailable,
+  listAll,
+  getProduct,
+  update,
+  archive,
+} = require("../controllers/product.controller");
 const { protect, restrictTo } = require("../middlewares/auth");
 const upload = require("../middlewares/upload");
 const { ROLES } = require("../models/enums");
 
 router.get("/", listAvailable);
+// US-18: GET /api/products/all -> Agent only, archived products included.
+// It must be declared before /:id so "all" is not read as a product id.
+router.get("/all", protect, restrictTo(ROLES.AGENT), listAll);
 router.get("/:id", getProduct);
 
 // US-14: POST /api/products
@@ -15,5 +25,11 @@ router.get("/:id", getProduct);
 //                            in the field called "image" (optional)
 //   create                -> checks the fields and saves the product
 router.post("/", protect, restrictTo(ROLES.AGENT), upload.single("image"), create);
+
+// US-17: PATCH /api/products/:id/archive -> Agent only, idempotent
+router.patch("/:id/archive", protect, restrictTo(ROLES.AGENT), archive);
+
+// US-16: PATCH /api/products/:id -> Agent only, same multipart form as create
+router.patch("/:id", protect, restrictTo(ROLES.AGENT), upload.single("image"), update);
 
 module.exports = router;

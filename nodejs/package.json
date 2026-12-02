@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --check server.js",
+    "test": "node --test",
     "seed": "node src/seed/seed.js"
   },
   "keywords": [],
@@ -20,7 +20,9 @@
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.1",
-    "multer": "^2.5.0"
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.1",
+    "stripe": "^23.2.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

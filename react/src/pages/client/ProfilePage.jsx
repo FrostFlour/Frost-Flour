@@ -65,17 +65,20 @@ export default function ProfilePage() {
     setSuccess(null);
 
     try {
-      // Update user data (firstName, lastName)
+      // Update user data (firstName, lastName, phone)
       await updateMe({
         firstName: formData.firstName,
         lastName: formData.lastName,
+        phone: formData.phone,
       });
 
-      // Update client data (phone, address)
-      await updateClient({
-        phone: formData.phone,
-        address: formData.address,
-      });
+      if (user.role === "Client") {
+        // Update client data (phone, address)
+        await updateClient({
+          phone: formData.phone,
+          address: formData.address,
+        });
+      }
 
       // Reload profile to get updated data
       await loadProfile();
@@ -185,21 +188,23 @@ export default function ProfilePage() {
             )}
           </div>
 
-          <div className="profile-field">
-            <label>Address</label>
-            {isEditing ? (
-              <textarea
-                name="address"
-                value={formData.address}
-                onChange={handleInputChange}
-                className="edit-textarea"
-                placeholder="Enter address"
-                rows="3"
-              />
-            ) : (
-              <p>{user?.address || "-"}</p>
-            )}
-          </div>
+          {user?.role === "Client" && (
+            <div className="profile-field">
+              <label>Address</label>
+              {isEditing ? (
+                <textarea
+                  name="address"
+                  value={formData.address}
+                  onChange={handleInputChange}
+                  className="edit-textarea"
+                  placeholder="Enter address"
+                  rows="3"
+                />
+              ) : (
+                <p>{user?.address || "-"}</p>
+              )}
+            </div>
+          )}
 
           {isEditing && (
             <div className="edit-actions">

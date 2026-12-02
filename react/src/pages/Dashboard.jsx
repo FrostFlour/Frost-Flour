@@ -5,10 +5,10 @@ import AgentLayout from '../layouts/AgentLayout.jsx';
 import ProtectedRoute from '../components/ProtectedRoute.jsx';
 import ProfilePage from './client/ProfilePage.jsx';
 import ChangePasswordPage from './client/ChangePasswordPage.jsx';
-import ClientsPage from './agent/ClientsPage.jsx';
 import CatalogPage from './client/CatalogPage.jsx';
 import ProductPage from './client/ProductPage.jsx';
 import CartPage from './client/CartPage.jsx';
+import PaymentReturnPage from './client/PaymentReturnPage.jsx';
 import CreateAgentPage from './agent/CreateAgentPage.jsx';
 import CategoryFormPage from './agent/CategoryFormPage.jsx';
 import CategoryListPage from './agent/CategoryListPage.jsx';
@@ -20,12 +20,16 @@ import OrderHistoryPage from './client/OrderHistoryPage.jsx';
 import OrderDetailPage from './client/OrderDetailPage.jsx';
 
 const AGENT_ROLES = ['Agent'];
+import ProductArchivePage from './agent/ProductArchivePage.jsx';
+import ProductsPage from './agent/ProductsPage.jsx';
+import ClientsPage from './agent/ClientsPage.jsx';
 
 export default function DashboardRoutes() {
   return (
     <Routes>
       <Route element={<ProtectedRoute />}>
         <Route path="/" element={<MainLayout />}>
+          <Route index element={<Navigate to="catalog" replace />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="change-password" element={<ChangePasswordPage />} />
           <Route path="catalog" element={<CatalogPage />} />
@@ -33,21 +37,23 @@ export default function DashboardRoutes() {
           <Route path="cart" element={<CartPage />} />
           <Route path="orders" element={<OrderHistoryPage />} />
           <Route path="orders/:id" element={<OrderDetailPage />} />
+          <Route path="payment/return" element={<PaymentReturnPage />} />
         </Route>
       </Route>
 
       {/* Agent space: every page below is shown inside AgentLayout (<Outlet />) */}
-      <Route element={<ProtectedRoute allowedRoles={AGENT_ROLES} />}>
-        <Route path="/agent" element={<AgentLayout />}>
-          <Route index element={<Navigate to="products/new" replace />} />
-          <Route path="clients" element={<ClientsPage />} />
-          <Route path="agents/new" element={<CreateAgentPage />} /> {/* US-08 */}
-          <Route path="categories" element={<CategoryListPage />} /> {/* US-10 */}
-          <Route path="categories/new" element={<CategoryFormPage />} /> {/* US-11 */}
-          <Route path="categories/:id/edit" element={<CategoryEditPage />} /> {/* US-12 */}
-          <Route path="categories/:id/delete" element={<CategoryDeletePage />} /> {/* US-13 */}
-          <Route path="products/new" element={<ProductFormPage />} /> {/* US-14 */}
-        </Route>
+      <Route path="/agent" element={<AgentLayout />}>
+        <Route index element={<Navigate to="products/new" replace />} />
+        <Route path="agents/new" element={<CreateAgentPage />} /> {/* US-08 */}
+        <Route path="clients" element={<ClientsPage />} />
+        <Route path="categories" element={<CategoryListPage />} /> {/* US-10 */}
+        <Route path="categories/new" element={<CategoryFormPage />} /> {/* US-11 */}
+        <Route path="categories/:id/edit" element={<CategoryEditPage />} /> {/* US-12 */}
+        <Route path="categories/:id/delete" element={<CategoryDeletePage />} /> {/* US-13 */}
+        <Route path="products" element={<ProductsPage />} /> {/* US-18 */}
+        <Route path="products/new" element={<ProductFormPage />} /> {/* US-14 */}
+        <Route path="products/:id/edit" element={<ProductFormPage />} /> {/* US-16 */}
+        <Route path="products/:id/archive" element={<ProductArchivePage />} /> {/* US-17 */}
       </Route>
 
       <Route path="/login" element={<App />} />

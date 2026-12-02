@@ -1,7 +1,7 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_BASE_URL } from "./client";
 
 async function request(endpoint, options = {}) {
-  const response = await fetch(`${API_URL}/api/auth${endpoint}`, {
+  const response = await fetch(`${API_BASE_URL}/api/auth${endpoint}`, {
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',

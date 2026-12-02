@@ -8,20 +8,23 @@ export default function ProductPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [product, setProduct] = useState(null);
-  const [error, setError] = useState("");
+  const [loadError, setLoadError] = useState("");
+  const [addError, setAddError] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
+  const [adding, setAdding] = useState(false);
 
   useEffect(() => {
     getProduct(id)
       .then((data) => setProduct(data.product))
-      .catch((requestError) => setError(requestError.message))
+      .catch((requestError) => setLoadError(requestError.message || "Failed to load product"))
       .finally(() => setLoading(false));
   }, [id]);
 
   const handleAdd = async () => {
-    setError("");
+    setAddError("");
     setMessage("");
+    setAdding(true);
     try {
       await addCartItem(product._id);
       setMessage("Product added to your cart.");
@@ -30,16 +33,18 @@ export default function ProductPage() {
         navigate("/login");
         return;
       }
-      setError(requestError.message);
+      setAddError(requestError.message || "Failed to add product to cart");
+    } finally {
+      setAdding(false);
     }
   };
 
   if (loading) return <section className="shop-page"><p className="shop-empty">Loading...</p></section>;
 
-  if (error || !product) {
+  if (loadError || !product) {
     return (
       <section className="shop-page">
-        <p className="shop-error">{error || "Product not found"}</p>
+        <p className="shop-error">{loadError || "Product not found"}</p>
         <p className="back-link"><Link to="/catalog">← Back to catalog</Link></p>
       </section>
     );
@@ -61,8 +66,11 @@ export default function ProductPage() {
         <p><strong>{product.price.toFixed(2)} TND</strong></p>
         <p>Category: {product.category?.name || "Uncategorized"}</p>
         {message && <p className="shop-message">{message}</p>}
+        {addError && <p className="shop-error">{addError}</p>}
         {product.isAvailable ? (
-          <button type="button" onClick={handleAdd}>Add to cart</button>
+          <button type="button" onClick={handleAdd} disabled={adding}>
+            {adding ? "Adding..." : "Add to cart"}
+          </button>
         ) : (
           <p className="shop-message">This product is no longer available.</p>
         )}
