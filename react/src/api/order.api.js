@@ -14,3 +14,9 @@ export const listMyOrders = async () => {
 export const getOrderById = async (id) => {
   return apiFetch(`/api/orders/${id}`);
 };
+
+export const cancelOrder = async (id) => {
+  return apiFetch(`/api/orders/${id}/cancel`, {
+    method: "PATCH",
+  });
+};
