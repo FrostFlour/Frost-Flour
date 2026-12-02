@@ -1,5 +1,4 @@
-// US-17: an Agent confirms before a product is archived.
-// Archiving only hides it from the public catalog; nothing is deleted.
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { archiveProduct, getProduct } from "../../api/product.api";

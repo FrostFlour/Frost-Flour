@@ -1,5 +1,4 @@
-// US-14 / US-16: form used by an Agent to create or edit a product
-// (with an optional image). The edit mode is used from the products list.
+
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { API_BASE_URL } from "../../api/client";
@@ -14,17 +13,15 @@ export default function ProductFormPage() {
   const isEdit = Boolean(id);
 
   const [form, setForm] = useState(emptyForm);
-  const [image, setImage] = useState(null); // the chosen File, or null
-  const [product, setProduct] = useState(null); // current product in edit mode
-  const [loadedId, setLoadedId] = useState(null); // id whose data has been loaded
-  const [categories, setCategories] = useState([]); // options of the <select>
+  const [image, setImage] = useState(null); 
+  const [product, setProduct] = useState(null); 
+  const [loadedId, setLoadedId] = useState(null); 
+  const [categories, setCategories] = useState([]); 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [saving, setSaving] = useState(false);
-  const fileInput = useRef(null); // lets us empty the file input after a success
+  const fileInput = useRef(null); 
 
-  // When the page appears: load the categories for the <select>.
-  // In edit mode we also load the product so all fields are pre-filled.
   useEffect(() => {
     let active = true;
 
@@ -60,8 +57,6 @@ export default function ProductFormPage() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Called when the agent picks a file. We check type and size right away
-  // so the agent sees the problem before sending (the back end checks again).
   const handleImageChange = (e) => {
     const file = e.target.files[0] || null;
     setError("");
@@ -85,19 +80,17 @@ export default function ProductFormPage() {
     setSuccess("");
     setSaving(true);
 
-    // A file cannot be sent as JSON, so we build a FormData
-    // (= the "multipart/form-data" format that multer reads on the server).
     const formData = new FormData();
     formData.append("name", form.name);
     formData.append("description", form.description);
     formData.append("price", form.price);
     formData.append("category", form.category);
-    if (image) formData.append("image", image); // same name as upload.single("image")
+    if (image) formData.append("image", image); 
 
     try {
       if (isEdit) {
         await updateProduct(id, formData);
-        navigate("/agent/products"); // the updated product appears in the list
+        navigate("/agent/products"); 
         return;
       }
 
@@ -105,8 +98,7 @@ export default function ProductFormPage() {
       setSuccess(`Product "${data.product.name}" created`);
       resetForm();
     } catch (err) {
-      // On error we do NOT reset: every field (and the chosen image) is kept,
-      // so the agent only fixes the wrong one (backlog rule).
+
       setError(err.message);
     } finally {
       setSaving(false);
@@ -160,7 +152,7 @@ export default function ProductFormPage() {
 
                 <label>
                   Category
-                  {/* One <option> per category; its value is the category _id */}
+                  {}
                   <select name="category" value={form.category} onChange={handleChange}>
                     <option value="">Choose a category</option>
                     {categories.map((c) => (

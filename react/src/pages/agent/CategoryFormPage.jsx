@@ -1,4 +1,4 @@
-// US-11: form used by an Agent to create a category.
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { createCategory } from "../../api/category.api";
@@ -10,7 +10,7 @@ export default function CategoryFormPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Cancel = empty the form and the messages
+
   const handleCancel = () => {
     setName("");
     setDescription("");
@@ -19,11 +19,11 @@ export default function CategoryFormPage() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); // no page reload
+    e.preventDefault(); 
     setError("");
     setSuccess("");
 
-    // Quick check in the browser (the back end checks again, it is the real rule)
+
     if (name.trim() === "") {
       setError("name is required");
       return;
@@ -31,13 +31,12 @@ export default function CategoryFormPage() {
 
     setLoading(true);
     try {
-      // POST /api/categories
       const data = await createCategory({ name, description });
       setSuccess(`Category "${data.category.name}" created`);
       setName("");
       setDescription("");
     } catch (err) {
-      setError(err.message); // e.g. "A category with this name already exists"
+      setError(err.message); 
     } finally {
       setLoading(false);
     }
@@ -59,7 +58,7 @@ export default function CategoryFormPage() {
           <form className="agent-form" onSubmit={handleSubmit}>
             <label>
               Category name
-              {/* maxLength stops the user from typing more than 50 characters */}
+              {}
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={50} />
               <span className="agent-hint">Maximum 50 characters · Must be unique</span>
             </label>

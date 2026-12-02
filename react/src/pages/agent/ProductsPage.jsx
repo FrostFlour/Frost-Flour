@@ -1,5 +1,4 @@
-// US-18: an Agent sees every product, archived ones included, and can open
-// the edit form (US-16) or archive a product (US-17).
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_BASE_URL } from "../../api/client";
