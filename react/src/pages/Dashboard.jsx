@@ -19,6 +19,8 @@ import OrderHistoryPage from './client/OrderHistoryPage.jsx';
 import OrderDetailPage from './client/OrderDetailPage.jsx';
 import ProductArchivePage from './agent/ProductArchivePage.jsx';
 import ProductsPage from './agent/ProductsPage.jsx';
+import OrdersPage from './agent/OrdersPage.jsx';
+import AgentOrderDetailPage from './agent/OrderDetailPage.jsx';
 import ClientsPage from './agent/ClientsPage.jsx';
 
 export default function DashboardRoutes() {
@@ -43,14 +45,16 @@ export default function DashboardRoutes() {
         <Route index element={<Navigate to="products/new" replace />} />
         <Route path="agents/new" element={<CreateAgentPage />} /> {}
         <Route path="clients" element={<ClientsPage />} />
-        <Route path="categories" element={<CategoryListPage />} /> {}
-        <Route path="categories/new" element={<CategoryFormPage />} /> {}
-        <Route path="categories/:id/edit" element={<CategoryEditPage />} /> {}
-        <Route path="categories/:id/delete" element={<CategoryDeletePage />} /> {}
-        <Route path="products" element={<ProductsPage />} /> {}
-        <Route path="products/new" element={<ProductFormPage />} /> {}
-        <Route path="products/:id/edit" element={<ProductFormPage />} /> {}
-        <Route path="products/:id/archive" element={<ProductArchivePage />} /> {}
+        <Route path="categories" element={<CategoryListPage />} /> {/* US-10 */}
+        <Route path="categories/new" element={<CategoryFormPage />} /> {/* US-11 */}
+        <Route path="categories/:id/edit" element={<CategoryEditPage />} /> {/* US-12 */}
+        <Route path="categories/:id/delete" element={<CategoryDeletePage />} /> {/* US-13 */}
+        <Route path="products" element={<ProductsPage />} /> {/* US-18 */}
+        <Route path="products/new" element={<ProductFormPage />} /> {/* US-14 */}
+        <Route path="products/:id/edit" element={<ProductFormPage />} /> {/* US-16 */}
+        <Route path="products/:id/archive" element={<ProductArchivePage />} /> {/* US-17 */}
+        <Route path="orders" element={<OrdersPage />} /> {/* US-34 / US-35 */}
+        <Route path="orders/:id" element={<AgentOrderDetailPage />} /> {/* US-36 / US-37 */}
       </Route>
 
       <Route path="/login" element={<App />} />

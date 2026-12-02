@@ -4,6 +4,11 @@ const Product = require("../models/product.model");
 const { ROLES, ORDER_STATUS } = require("../models/enums");
 const orderRepository = require("../repositories/order.repository");
 
+const AGENT_NEXT_STATUS = {
+  [ORDER_STATUS.PAID]: ORDER_STATUS.IN_PREPARATION,
+  [ORDER_STATUS.IN_PREPARATION]: ORDER_STATUS.COMPLETED,
+};
+
 // US-29: Place an order from the cart
 exports.createOrder = async (req, res, next) => {
   try {
@@ -92,20 +97,77 @@ exports.getMyOrders = async (req, res, next) => {
   }
 };
 
-// US-31: View an order's details
+// US-31 / US-36: View an order's details
 exports.getOrderById = async (req, res, next) => {
   try {
-    const order = await orderRepository.findByIdWithPayment(req.params.id);
+    const isAgent = req.user.role === ROLES.AGENT;
+    const order = isAgent
+      ? await orderRepository.findByIdForAgent(req.params.id)
+      : await orderRepository.findByIdWithPayment(req.params.id);
 
     if (
       !order ||
-      (req.user.role === ROLES.CLIENT &&
-        String(order.client) !== String(req.user._id))
+      (!isAgent && String(order.client) !== String(req.user._id))
     ) {
       throw new AppError("Order not found", 404);
     }
 
     res.json({ order });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// US-34 / US-35: List every order, optionally filtered by status
+exports.listAll = async (req, res, next) => {
+  try {
+    const status = String(req.query.status || "").trim();
+
+    if (status && !Object.values(ORDER_STATUS).includes(status)) {
+      throw new AppError("Unknown order status", 400);
+    }
+
+    const orders = await orderRepository.findAll(status ? { status } : {});
+    res.json({ orders });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// US-37: Move an order to its next status
+exports.updateStatus = async (req, res, next) => {
+  try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      throw new AppError("Order not found", 404);
+    }
+
+    const order = await orderRepository.findById(req.params.id);
+    if (!order) throw new AppError("Order not found", 404);
+
+    const nextStatus = AGENT_NEXT_STATUS[order.status];
+    if (!nextStatus) {
+      throw new AppError(
+        `This order cannot be updated (current status: ${order.status})`,
+        409
+      );
+    }
+
+    const updated = await orderRepository.changeStatus(
+      order._id,
+      order.status,
+      nextStatus
+    );
+
+    if (!updated) {
+      const current = await orderRepository.findById(order._id);
+      if (!current) throw new AppError("Order not found", 404);
+
+      throw new AppError(
+        `This order was already updated (current status: ${current.status})`,
+        409
+      );
+    }
+    res.json({ message: "Order status updated", status: updated.status });
   } catch (err) {
     next(err);
   }
