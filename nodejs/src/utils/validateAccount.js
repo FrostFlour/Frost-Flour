@@ -2,7 +2,6 @@ const AppError = require("./AppError");
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-g.
 module.exports = function validateAccount(data) {
   const { firstName, lastName, email, phone, password } = data;
 
