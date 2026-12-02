@@ -28,7 +28,7 @@ export default function CartPage() {
       const data = await removeCartItem(productId);
       setCart(data.cart);
     } catch (requestError) {
-      // Keep the current cart if the request fails.
+
       setError(requestError.message || "Failed to remove item");
     }
   };
@@ -50,7 +50,7 @@ export default function CartPage() {
       const data = await clearCart();
       setCart(data.cart);
     } catch (requestError) {
-      // Keep the current cart if the request fails.
+
       setError(requestError.message || "Failed to clear cart");
     }
   };

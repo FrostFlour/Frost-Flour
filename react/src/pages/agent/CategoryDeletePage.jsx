@@ -1,5 +1,4 @@
-// US-13: an Agent confirms before a category is deleted.
-// A category that still has products cannot be deleted: every product needs one.
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { deleteCategory, getCategory } from "../../api/category.api";

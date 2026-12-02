@@ -1,4 +1,4 @@
-// US-10: an Agent sees every category, how many products use it, and can edit or delete it.
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { listCategories } from "../../api/category.api";
