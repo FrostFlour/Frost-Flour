@@ -22,7 +22,8 @@ export const listAllOrders = async (status) => {
 
 export const updateOrderStatus = async (id) => {
   return apiFetch(`/api/orders/${id}/status`, { method: "PATCH" });
-  
+  };
+
 export const cancelOrder = async (id) => {
   return apiFetch(`/api/orders/${id}/cancel`, {
     method: "PATCH",
