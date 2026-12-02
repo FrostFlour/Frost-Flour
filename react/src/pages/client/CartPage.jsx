@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { clearCart, getCart, removeCartItem, updateCartItem } from "../../api/cart.api";
+import { createOrder } from "../../api/order.api";
 
 export default function CartPage() {
+  const navigate = useNavigate();
   const [cart, setCart] = useState({ items: [], expiresAt: null });
   const [error, setError] = useState("");
+  const [placingOrder, setPlacingOrder] = useState(false);
 
   const loadCart = () =>
     getCart()
@@ -45,6 +49,24 @@ export default function CartPage() {
     }
   };
 
+  const handleCheckout = async () => {
+    setError("");
+    setPlacingOrder(true);
+    try {
+      const items = cart.items.map((item) => ({
+        productId: item.product._id,
+        quantity: item.quantity,
+      }));
+      const data = await createOrder(items);
+      await clearCart().catch(() => {});
+      navigate(`/orders/${data.order._id}`);
+    } catch (requestError) {
+      setError(requestError.message || "Could not place order");
+    } finally {
+      setPlacingOrder(false);
+    }
+  };
+
   const total = cart.items.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
     0,
@@ -83,7 +105,14 @@ export default function CartPage() {
           ))}
           <div className="cart-total">
             <strong>Total: {total.toFixed(2)} TND</strong>
-            <button type="button" onClick={handleClear}>Clear cart</button>
+            <div style={{ display: "flex", gap: "10px" }}>
+              <button type="button" onClick={handleClear} disabled={placingOrder}>
+                Clear cart
+              </button>
+              <button type="button" onClick={handleCheckout} disabled={placingOrder}>
+                {placingOrder ? "Placing order..." : "Place order"}
+              </button>
+            </div>
           </div>
         </div>
       )}

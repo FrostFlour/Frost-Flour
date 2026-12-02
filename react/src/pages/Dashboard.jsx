@@ -16,6 +16,9 @@ import CategoryEditPage from './agent/CategoryEditPage.jsx';
 import CategoryDeletePage from './agent/CategoryDeletePage.jsx';
 import ProductFormPage from './agent/ProductFormPage.jsx';
 
+import OrderHistoryPage from './client/OrderHistoryPage.jsx';
+import OrderDetailPage from './client/OrderDetailPage.jsx';
+
 const AGENT_ROLES = ['Agent'];
 
 export default function DashboardRoutes() {
@@ -28,6 +31,8 @@ export default function DashboardRoutes() {
           <Route path="catalog" element={<CatalogPage />} />
           <Route path="products/:id" element={<ProductPage />} />
           <Route path="cart" element={<CartPage />} />
+          <Route path="orders" element={<OrderHistoryPage />} />
+          <Route path="orders/:id" element={<OrderDetailPage />} />
         </Route>
       </Route>
 
