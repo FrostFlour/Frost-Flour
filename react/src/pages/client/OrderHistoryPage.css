@@ -1,0 +1,135 @@
+.orders-page {
+  min-height: 100vh;
+  padding: 60px 20px 40px;
+  background: var(--cream, #fffaf5);
+  color: var(--plum, #633d54);
+}
+
+.orders-container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.orders-header h1 {
+  margin: 0;
+  color: var(--plum, #633d54);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 900;
+  letter-spacing: -1.2px;
+}
+
+.orders-count {
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: var(--pink, #f2a2c3);
+  color: var(--plum, #633d54);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-card {
+  display: block;
+  text-decoration: none;
+  background: white;
+  border-radius: 20px;
+  padding: 22px 26px;
+  color: inherit;
+  box-shadow: 0 14px 28px rgba(205, 132, 160, 0.13);
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.order-card:hover {
+  border-color: var(--pink, #f2a2c3);
+  transform: translateY(-2px);
+}
+
+.order-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.order-id {
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.order-date {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted-plum, #806174);
+}
+
+.order-total {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--plum, #633d54);
+}
+
+.order-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.orders-empty,
+.orders-error {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 34px;
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(205, 132, 160, 0.13);
+}
+
+.orders-empty p,
+.orders-error p {
+  margin: 0 0 22px;
+  color: var(--muted-plum, #806174);
+  font-size: 15px;
+}
+
+.orders-error h2 {
+  margin: 0 0 10px;
+  color: var(--pink-dark, #b52e68);
+}
+
+.orders-button {
+  display: inline-block;
+  padding: 11px 28px;
+  border: 0;
+  border-radius: 24px;
+  color: var(--plum, #633d54);
+  background: var(--pink, #f2a2c3);
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.orders-button:hover {
+  background: #ed91b7;
+}
+
+.orders-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: var(--muted-plum, #806174);
+  font-weight: 600;
+}

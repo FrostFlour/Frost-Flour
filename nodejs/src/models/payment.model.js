@@ -3,8 +3,14 @@ const { PAYMENT_STATUS } = require("./enums");
 
 const paymentSchema = new mongoose.Schema(
   {
-    order: { type: mongoose.Schema.Types.ObjectId, ref: "Order", required: true, unique: true },
-    amount: { type: Number, required: true },
+    order: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Order",
+
+      required: true,
+      unique: true,
+    },
+    amount: { type: Number, required: true, min: 0 },
     status: {
       type: String,
       enum: Object.values(PAYMENT_STATUS),
