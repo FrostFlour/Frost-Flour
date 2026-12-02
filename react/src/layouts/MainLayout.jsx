@@ -25,6 +25,7 @@ export default function MainLayout() {
             <Link to="/catalog">Catalog</Link>
             <Link to="/profile">Profile</Link>
             <Link to="/cart">Cart</Link>
+            <Link to="/orders">Orders</Link>
             <button type="button" onClick={handleLogout} disabled={loggingOut}>
               {loggingOut ? "Logging out..." : "Logout"}
             </button>

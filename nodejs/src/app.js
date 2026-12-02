@@ -9,6 +9,7 @@ const userRoutes = require("./routes/user.routes");
 const categoryRoutes = require("./routes/category.routes"); 
 const productRoutes = require("./routes/product.routes");
 const cartRoutes = require("./routes/cart.routes");
+const orderRoutes = require("./routes/order.routes");
 const paymentRoutes = require("./routes/payment.routes");
 const errorHandler = require("./middlewares/errorHandler");
 
@@ -26,9 +27,12 @@ app.use(express.json());
 app.use(cookieParser(process.env.COOKIE_SECRET || "development-cookie-secret"));
 
 app.get("/health", (req, res) => {
-  res.json({ status: "ok", database: isDatabaseConnected() ? "connected" : "disconnected" });
+  res.json({
+    status: "ok",
+    database: isDatabaseConnected() ? "connected" : "disconnected",
+  });
 });
-
+app.use("/api/orders", orderRoutes);
 app.use("/api/auth", authRoute);
 app.use("/api/users", userRoutes);
 app.use("/api/categories", categoryRoutes); 
