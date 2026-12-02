@@ -109,7 +109,7 @@ export default function OrderDetailPage() {
 
           {order.status === "PENDING" && (
             <div className="order-detail-actions">
-              <Link to={`/payment/${order._id}`} className="pay-button">
+              <Link to={`/payment/return?orderId=${order._id}`} className="pay-button">
                 Pay Order
               </Link>
             </div>

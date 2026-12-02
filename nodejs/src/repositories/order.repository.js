@@ -3,6 +3,22 @@ const Order = require("../models/order.model");
 const Payment = require("../models/payment.model");
 const { PAYMENT_STATUS } = require("../models/enums");
 
+const CLIENT_FIELDS = "firstName lastName email phone";
+
+async function withPaymentStatus(orders) {
+  const orderIds = orders.map((order) => order._id);
+  const payments = await Payment.find({ order: { $in: orderIds } }).lean();
+  const paymentMap = new Map(
+    payments.map((payment) => [String(payment.order), payment.status])
+  );
+
+  return orders.map((order) => ({
+    ...order,
+    paymentStatus:
+      paymentMap.get(String(order._id)) || PAYMENT_STATUS.PENDING,
+  }));
+}
+
 exports.createWithPayment = async ({ clientId, items, total }) => {
   const order = await Order.create({
     client: clientId,
@@ -28,16 +44,22 @@ exports.findByClient = async (clientId) => {
     .sort({ createdAt: -1 })
     .lean();
 
-  const orderIds = orders.map((o) => o._id);
-  const payments = await Payment.find({ order: { $in: orderIds } }).lean();
-  const paymentMap = new Map(payments.map((p) => [String(p.order), p]));
-
-  return orders.map((order) => ({
-    ...order,
-    paymentStatus:
-      paymentMap.get(String(order._id))?.status || PAYMENT_STATUS.PENDING,
-  }));
+  return withPaymentStatus(orders);
 };
+
+exports.findAll = async (filter = {}) => {
+  const orders = await Order.find(filter)
+    .populate("client", CLIENT_FIELDS)
+    .sort({ createdAt: -1 })
+    .lean();
+
+  return withPaymentStatus(orders);
+};
+
+exports.findById = (id) => Order.findById(id);
+
+exports.findByIdWithClient = (id) =>
+  Order.findById(id).populate("client", CLIENT_FIELDS);
 
 exports.findByIdWithPayment = async (orderId) => {
   if (!mongoose.Types.ObjectId.isValid(orderId)) return null;
@@ -45,9 +67,21 @@ exports.findByIdWithPayment = async (orderId) => {
   const order = await Order.findById(orderId).lean();
   if (!order) return null;
 
-  const payment = await Payment.findOne({ order: order._id }).lean();
-  return {
-    ...order,
-    paymentStatus: payment?.status || PAYMENT_STATUS.PENDING,
-  };
+  const [withPayment] = await withPaymentStatus([order]);
+  return withPayment;
 };
+
+exports.findByIdForAgent = async (orderId) => {
+  if (!mongoose.Types.ObjectId.isValid(orderId)) return null;
+
+  const order = await Order.findById(orderId)
+    .populate("client", CLIENT_FIELDS)
+    .lean();
+  if (!order) return null;
+
+  const [withPayment] = await withPaymentStatus([order]);
+  return withPayment;
+};
+
+exports.changeStatus = (id, from, to) =>
+  Order.findOneAndUpdate({ _id: id, status: from }, { status: to }, { new: true });

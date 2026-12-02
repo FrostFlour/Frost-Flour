@@ -14,7 +14,8 @@ function getStripe() {
 
 exports.createPayment = async (order) => {
   const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
-  const returnUrl = `${clientUrl}/Frost-Flour/payment/return?orderId=${order._id}`;
+  const isLocal = /localhost|127\.0\.0\.1/.test(clientUrl);
+  const returnUrl = `${clientUrl}${isLocal ? "" : "/Frost-Flour"}/payment/return?orderId=${order._id}`;
 
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",

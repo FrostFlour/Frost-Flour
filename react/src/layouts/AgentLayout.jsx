@@ -75,6 +75,7 @@ export default function AgentLayout() {
         {/* NavLink adds the "active" class to the link of the current page */}
         <nav className="agent-menu">
           <NavLink to="/agent/products">Products</NavLink>
+          <NavLink to="/agent/orders">Orders</NavLink>
           <NavLink to="/agent/clients">Clients</NavLink>
           <NavLink to="/agent/categories">Categories</NavLink>
           <NavLink to="/agent/agents/new">Team</NavLink>

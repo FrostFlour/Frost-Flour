@@ -19,6 +19,8 @@ import OrderHistoryPage from './client/OrderHistoryPage.jsx';
 import OrderDetailPage from './client/OrderDetailPage.jsx';
 import ProductArchivePage from './agent/ProductArchivePage.jsx';
 import ProductsPage from './agent/ProductsPage.jsx';
+import OrdersPage from './agent/OrdersPage.jsx';
+import AgentOrderDetailPage from './agent/OrderDetailPage.jsx';
 import ClientsPage from './agent/ClientsPage.jsx';
 
 export default function DashboardRoutes() {
@@ -51,6 +53,8 @@ export default function DashboardRoutes() {
         <Route path="products/new" element={<ProductFormPage />} /> {/* US-14 */}
         <Route path="products/:id/edit" element={<ProductFormPage />} /> {/* US-16 */}
         <Route path="products/:id/archive" element={<ProductArchivePage />} /> {/* US-17 */}
+        <Route path="orders" element={<OrdersPage />} /> {/* US-34 / US-35 */}
+        <Route path="orders/:id" element={<AgentOrderDetailPage />} /> {/* US-36 / US-37 */}
       </Route>
 
       <Route path="/login" element={<App />} />
