@@ -114,7 +114,9 @@ export default function OrderDetailPage() {
         </div>
         <div className="agent-actions">
           <StatusBadge status={order.status} />
-          <StatusBadge status={order.paymentStatus} />
+          {order.paymentStatus && order.paymentStatus !== order.status && (
+            <StatusBadge status={order.paymentStatus} />
+          )}
         </div>
       </div>
 

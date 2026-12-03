@@ -1,9 +1,10 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { createCategory } from "../../api/category.api";
 
 export default function CategoryFormPage() {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [error, setError] = useState("");
@@ -12,10 +13,7 @@ export default function CategoryFormPage() {
 
 
   const handleCancel = () => {
-    setName("");
-    setDescription("");
-    setError("");
-    setSuccess("");
+    navigate("/agent/categories");
   };
 
   const handleSubmit = async (e) => {

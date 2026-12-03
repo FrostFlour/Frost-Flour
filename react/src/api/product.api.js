@@ -22,3 +22,7 @@ export const updateProduct = (id, formData) =>
 
 export const archiveProduct = (id) =>
   apiFetch(`/api/products/${id}/archive`, { method: "PATCH" });
+
+
+export const restoreProduct = (id) =>
+  apiFetch(`/api/products/${id}/restore`, { method: "PATCH" });

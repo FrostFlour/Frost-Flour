@@ -180,3 +180,14 @@ exports.archive = async (req, res, next) => {
     next(err);
   }
 };
+
+
+exports.restore = async (req, res, next) => {
+  try {
+    const current = await loadProduct(req.params.id);
+    const product = await productRepository.updateById(current._id, { isAvailable: true });
+    res.json({ message: "Product restored", product });
+  } catch (err) {
+    next(err);
+  }
+};
