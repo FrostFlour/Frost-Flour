@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_BASE_URL } from "../../api/client";
-import { listAllProducts } from "../../api/product.api";
+import { listAllProducts, restoreProduct } from "../../api/product.api";
 
 const FILTERS = [
   { value: "all", label: "All products" },
@@ -16,6 +16,7 @@ export default function ProductsPage() {
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [restoringId, setRestoringId] = useState(null);
 
   const loadProducts = () => {
     listAllProducts()
@@ -28,6 +29,19 @@ export default function ProductsPage() {
     setError("");
     setLoading(true);
     loadProducts();
+  };
+
+  const handleRestore = async (id) => {
+    setError("");
+    setRestoringId(id);
+    try {
+      await restoreProduct(id);
+      loadProducts();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setRestoringId(null);
+    }
   };
 
   useEffect(() => {
@@ -146,7 +160,13 @@ export default function ProductsPage() {
                       {product.isAvailable ? (
                         <Link to={`/agent/products/${product._id}/archive`}>Archive</Link>
                       ) : (
-                        <span className="agent-muted">Archived</span>
+                        <button
+                          type="button"
+                          onClick={() => handleRestore(product._id)}
+                          disabled={restoringId === product._id}
+                        >
+                          {restoringId === product._id ? "Restoring..." : "Restore"}
+                        </button>
                       )}
                     </div>
                   </td>

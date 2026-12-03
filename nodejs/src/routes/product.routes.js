@@ -7,6 +7,7 @@ const {
   getProduct,
   update,
   archive,
+  restore,
 } = require("../controllers/product.controller");
 const { protect, restrictTo } = require("../middlewares/auth");
 const upload = require("../middlewares/upload");
@@ -20,6 +21,8 @@ router.get("/:id", getProduct);
 router.post("/", protect, restrictTo(ROLES.AGENT), upload.single("image"), create);
 
 router.patch("/:id/archive", protect, restrictTo(ROLES.AGENT), archive);
+
+router.patch("/:id/restore", protect, restrictTo(ROLES.AGENT), restore);
 
 router.patch("/:id", protect, restrictTo(ROLES.AGENT), upload.single("image"), update);
 

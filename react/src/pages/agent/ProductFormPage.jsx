@@ -197,7 +197,7 @@ export default function ProductFormPage() {
                 <button
                   type="button"
                   className="agent-btn agent-btn-light"
-                  onClick={() => (isEdit ? navigate("/agent/products") : resetForm())}
+                  onClick={() => navigate("/agent/products")}
                 >
                   Cancel
                 </button>

@@ -1,9 +1,11 @@
 const jwt = require("jsonwebtoken");
 
+const isDev = process.env.NODE_ENV === "development";
+
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  secure: !isDev,
+  sameSite: isDev ? "lax" : "none",
 };
 
 exports.createToken = (userId) =>

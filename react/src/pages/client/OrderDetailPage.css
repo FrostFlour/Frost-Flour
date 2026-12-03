@@ -34,6 +34,7 @@
 
 .order-detail-header h1 {
   margin: 0;
+  color: var(--plum, #633d54);
   font-size: clamp(28px, 4vw, 40px);
   font-weight: 900;
 }
@@ -95,11 +96,49 @@
 .order-detail-actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 22px;
 }
 
-.pay-button,
+.order-action-btn {
+  min-width: 150px;
+  padding: 11px 28px;
+  border-radius: 24px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.order-action-primary {
+  border: 2px solid var(--plum, #633d54);
+  background: var(--plum, #633d54);
+  color: white;
+}
+
+.order-action-primary:hover {
+  border-color: #7a5269;
+  background: #7a5269;
+}
+
+.order-action-secondary {
+  border: 2px solid var(--plum, #633d54);
+  background: white;
+  color: var(--plum, #633d54);
+}
+
+.order-action-secondary:hover {
+  background: #fbeff4;
+}
+
+.order-action-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .back-orders-link {
   display: inline-block;
   padding: 11px 28px;
@@ -111,7 +150,7 @@
   text-decoration: none;
 }
 
-.pay-button:hover {
+.back-orders-link:hover {
   background: #7a5269;
 }
 
@@ -130,21 +169,6 @@
   min-height: 300px;
   color: var(--muted-plum, #806174);
   font-weight: 600;
-}
-
-.cancel-order-button {
-  padding: 11px 24px;
-  border: 2px solid #b52e68;
-  border-radius: 24px;
-  background: white;
-  color: #b52e68;
-  font-size: 13px;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.cancel-order-button:hover {
-  background: #fde8e8;
 }
 
 .order-action-error {

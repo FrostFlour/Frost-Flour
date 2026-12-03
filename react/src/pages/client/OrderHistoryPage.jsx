@@ -100,7 +100,9 @@ export default function OrderHistoryPage() {
 
                 <div className="order-badges">
                   <StatusBadge status={order.status} />
-                  <StatusBadge status={order.paymentStatus} />
+                  {order.paymentStatus && order.paymentStatus !== order.status && (
+                    <StatusBadge status={order.paymentStatus} />
+                  )}
                 </div>
               </Link>
             ))}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { cancelOrder, getOrderById } from "../../api/order.api";
+import { payOrder } from "../../api/payment.api";
 import StatusBadge from "../../components/StatusBadge";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import "./OrderDetailPage.css";
@@ -13,6 +14,7 @@ export default function OrderDetailPage() {
   const [actionError, setActionError] = useState(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [paying, setPaying] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -48,6 +50,18 @@ export default function OrderDetailPage() {
       setConfirmOpen(false);
     } finally {
       setCancelling(false);
+    }
+  };
+
+  const handlePay = async () => {
+    setActionError(null);
+    setPaying(true);
+    try {
+      const data = await payOrder(order._id);
+      window.location.href = data.url;
+    } catch (err) {
+      setActionError(err.message || "Could not start the payment");
+      setPaying(false);
     }
   };
 
@@ -93,7 +107,9 @@ export default function OrderDetailPage() {
           </div>
           <div className="order-detail-badges">
             <StatusBadge status={order.status} />
-            <StatusBadge status={order.paymentStatus} />
+            {order.paymentStatus && order.paymentStatus !== order.status && (
+              <StatusBadge status={order.paymentStatus} />
+            )}
           </div>
         </div>
 
@@ -130,19 +146,22 @@ export default function OrderDetailPage() {
 
           {order.status === "PENDING" && (
             <div className="order-detail-actions">
-              <Link to={`/payment/return?orderId=${order._id}`} className="pay-button">
-                Payment Return
-              </Link>
               <button
                 type="button"
-                className="cancel-order-button"
+                className="order-action-btn order-action-secondary"
                 onClick={() => setConfirmOpen(true)}
+                disabled={paying || cancelling}
               >
                 Cancel Order
               </button>
-              <Link to={`/payment/${order._id}`} className="pay-button">
-                Pay Order
-              </Link>
+              <button
+                type="button"
+                className="order-action-btn order-action-primary"
+                onClick={handlePay}
+                disabled={paying}
+              >
+                {paying ? "Redirecting..." : "Pay Order"}
+              </button>
             </div>
           )}
         </div>

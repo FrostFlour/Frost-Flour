@@ -103,6 +103,11 @@
 .agent-page h1 {
   margin: 0 0 4px;
   font-size: 36px;
+  color: #633d54;
+}
+
+.agent-page h2 {
+  color: #633d54;
 }
 
 .agent-subtitle {

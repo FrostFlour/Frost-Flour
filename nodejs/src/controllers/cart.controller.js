@@ -4,12 +4,13 @@ const productRepository = require("../repositories/product.repository");
 
 const CART_COOKIE = "cart";
 const CART_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
-const MAX_QUANTITY = 12;
+const MAX_QUANTITY = 20;
+const isDev = process.env.NODE_ENV === "development";
 const cookieOptions = {
   httpOnly: true,
   signed: true,
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-  secure: process.env.NODE_ENV === "production",
+  sameSite: isDev ? "lax" : "none",
+  secure: !isDev,
 };
 
 const emptyCart = (userId) => ({
